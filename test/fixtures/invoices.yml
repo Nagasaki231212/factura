@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  folio: MyString
+  fecha: 2025-09-01
+  rfc_emisor: MyString
+  rfc_receptor: MyString
+  total: 9.99
+
+two:
+  folio: MyString
+  fecha: 2025-09-01
+  rfc_emisor: MyString
+  rfc_receptor: MyString
+  total: 9.99
