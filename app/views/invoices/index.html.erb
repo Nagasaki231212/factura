@@ -1,0 +1,27 @@
+<h1> Lista de facturas 📝 </h1>
+
+<table>
+
+  <thead>
+    <tr>
+      <th>Folio</th>
+      <th>Fecha</th>
+      <th>RFC Emisor</th>
+      <th>RFC Receptor</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @invoices.each do |invoice| %>
+      <tr>
+        <td><%= invoice.folio %></td>
+        <td><%= invoice.fecha %></td>
+        <td><%= invoice.rfc_emisor %></td>
+        <td><%= invoice.rfc_receptor %></td>
+        <td>$<%= invoice.total %></td>
+      </tr>
+    <% end %>
+  </tbody>
+
+</table>
