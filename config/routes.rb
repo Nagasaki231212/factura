@@ -1,3 +1,3 @@
 Rails.application.routes.draw do
-  resources :invoices
+  get 'invoices', to: 'invoices#index'
 end
