@@ -1,21 +1,19 @@
 class InvoicesController < ApplicationController
 
   def index
-    busqueda_rfc_emisor = params[:rfc_emisor]&.upcase
-    busqueda_rfc_receptor = params[:rfc_receptor]&.upcase
 
     # Consulta Todas las facturas
     @invoices = Invoice.all
 
     # filtro  RFC Emisor
-    if busqueda_rfc_emisor && busqueda_rfc_emisor != ""
-      @invoices = @invoices.where("rfc_emisor LIKE ?", "#{busqueda_rfc_emisor}%")
+    if params[:rfc_emisor].present?
+      @invoices = @invoices.where("rfc_emisor ILIKE ?", "#{params[:rfc_emisor].upcase}%")
     end
 
     # filtro de RFC receptor
-    if busqueda_rfc_receptor && busqueda_rfc_receptor != ""
-      @invoices = @invoices.where("rfc_receptor LIKE ?", "#{busqueda_rfc_receptor}%")
-    end
+   if params[:rfc_receptor].present?
+     @invoices = @invoices.where("rfc_receptor ILIKE ?", "#{params[:rfc_receptor].upcase}%")
+   end
 
     respond_to do |format|
       format.html #  formato HTML por default
