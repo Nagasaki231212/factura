@@ -1,8 +1,10 @@
 <h1> Lista de facturas 📝 </h1>
 
 <form method="get" action="/invoices">
-  <input type="text" name="rfc_receptor" placeholder="Busqueda por RFC Receptor" value="<%= params[:rfc_receptor] %>">
+  <input type="text" name="folio" placeholder="Busqueda por Folio" value="<%= params[:folio] %>">
   <input type="text" name="rfc_emisor" placeholder="Busqueda por RFC Emisor" value="<%= params[:rfc_emisor] %>">
+  <input type="text" name="rfc_receptor" placeholder="Busqueda por RFC Receptor" value="<%= params[:rfc_receptor] %>">
+  <input type="date" name="fecha" value="<%= params[:fecha] %>">
   <button type="submit">Buscar</button>
 </form>
 
