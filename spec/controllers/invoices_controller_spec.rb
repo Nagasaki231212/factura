@@ -77,5 +77,14 @@ RSpec.describe InvoicesController, type: :controller do
       expect(assigns(:invoices)).to include(@invoice_abc) # SÍ debe aparecer (folio "A001")
       expect(assigns(:invoices)).not_to include(@invoice_def) # NO debe aparecer (folio "A002")
     end
+
+    it "devuelve la respuesta JSON exitosa" do
+
+      # Buscar JSON invoices.json
+      get :index, format: :json
+
+      expect(response).to have_http_status(:success)
+      expect(response.content_type).to include('application/json')
+    end
   end
 end
