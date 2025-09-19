@@ -40,6 +40,7 @@ RSpec.describe InvoicesController, type: :controller do
 
       # Buscar por RFC receptor
       get :index, params: { rfc_receptor: "XYZ" }
+
       # Verificar
       expect(response).to have_http_status(:success)
       expect(assigns(:invoices)).to include(@invoice_abc) # Expectativa: @invoices debe contener la factura XYZ
@@ -82,9 +83,69 @@ RSpec.describe InvoicesController, type: :controller do
 
       # Buscar JSON invoices.json
       get :index, format: :json
-
       expect(response).to have_http_status(:success)
       expect(response.content_type).to include('application/json')
+    end
+
+    it "prueba RFC emisor en formato JSON" do
+
+      # Buscar RFC emisor en formato JSON
+      get :index, params: { rfc_emisor: "ABC" }, format: :json
+      expect(response).to have_http_status(:success)
+      expect(response.content_type).to include('application/json')
+
+      # Convertims la respuesta JSON a ojeto Ruby
+      json_response = JSON.parse(response.body)
+      expect(json_response.length).to eq(1)  # Solo debe encontrar 1 sola factura
+      expect(json_response.first['rfc_emisor']).to eq("ABC123") # Verifica que el RFC sea el correcto
+    end
+
+    it "prueba RFC receptor en formato JSON" do
+
+      # Buscar RFC receptor en formato JSON
+      get :index, params: { rfc_receptor: "XYZ" }, format: :json
+      expect(response).to have_http_status(:success)
+      expect(response.content_type).to include('application/json')
+
+      # Convertimos la respuesta JSON a objeto Ruby
+      json_response = JSON.parse(response.body)
+      expect(json_response.length).to eq(1) # Solo debe encontrar 1 sola factura
+      expect(json_response.first['rfc_receptor']).to eq("XYZ789") # Verifica que el RFC sea el correcto
+    end
+
+    it "prueba fecha en formato JSON" do
+      # Crear factura con fecha específica para JSON
+      fecha_especifica = Date.parse("2025-09-05")
+      invoice_fecha = Invoice.create!(
+        folio: "JSON012",
+        fecha: fecha_especifica, # Fecha específica para buscar el JSON
+        rfc_emisor: "JSON1232",
+        rfc_receptor: "JSON2323",
+        total: 12000 # como lo que voy a ganar
+      )
+
+      # Buscar por fecha en formato JSON
+      get :index, params: { fecha: "2025-09-05" }, format: :json
+      expect(response).to have_http_status(:success)
+      expect(response.content_type).to include('application/json')
+
+      # Convertimos la respuesta JSON a objeto Ruby
+      json_response = JSON.parse(response.body)
+      expect(json_response.length).to eq(1) # Solo debe encontrar 1 sola factura con la fecha
+      expect(json_response.first['fecha']).to eq("2025-09-05") # Verifica que la fecha sea la correcta
+    end
+
+    it "prueba folio en formato JSON" do
+
+      # Busca folio específico en formato JSON
+      get :index, params: { folio: "A001" }, format: :json
+      expect(response).to have_http_status(:success)
+      expect(response.content_type).to include('application/json')
+
+      # Convertir respuesta JSON a objeto Ruby para verificar
+      json_response = JSON.parse(response.body)
+      expect(json_response.length).to eq(1) # Solo debe encontrar 1 factura con ese folio
+      expect(json_response.first['folio']).to eq("A001") # Verifica que el folio sea el correcto
     end
   end
 end
