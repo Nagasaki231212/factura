@@ -27,8 +27,8 @@ RSpec.describe InvoicesController, type: :controller do
 
     it "probar que el filtro de RFC emisor funcione" do
 
-      # Buscar por RFC emisor
-      get :index, params: { rfc_emisor: "ABC" }
+      # Buscar por RFC emisor con ransack
+      get :index, params: { q: { rfc_emisor_start: "ABC" } }
 
       # verificando respuesta
       expect(response).to have_http_status(:success)
@@ -38,8 +38,8 @@ RSpec.describe InvoicesController, type: :controller do
 
     it "probar que el filtro de RFC receptor funcione " do
 
-      # Buscar por RFC receptor
-      get :index, params: { rfc_receptor: "XYZ" }
+      # Buscar por RFC receptor con ransack
+      get :index, params: { q: { rfc_receptor_start: "XYZ" } }
 
       # Verificar
       expect(response).to have_http_status(:success)
@@ -60,7 +60,7 @@ RSpec.describe InvoicesController, type: :controller do
       )
 
       # Buscar por fecha
-      get :index, params: { fecha: "2025-09-05" }
+      get :index, params: { q: { fecha_eq: "2025-09-05"  } }
 
       # Verificar
       expect(response).to have_http_status(:success)
@@ -71,7 +71,7 @@ RSpec.describe InvoicesController, type: :controller do
     it "probar que el filtro de folio funcione" do
 
       # Buscar por folio específico
-      get :index, params: { folio: "A001" }
+      get :index, params: { q: { folio_eq: "A001"  } }
 
       # Verificar
       expect(response).to have_http_status(:success)
@@ -89,8 +89,8 @@ RSpec.describe InvoicesController, type: :controller do
 
     it "prueba RFC emisor en formato JSON" do
 
-      # Buscar RFC emisor en formato JSON
-      get :index, params: { rfc_emisor: "ABC" }, format: :json
+      # Buscar RFC emisor en formato JSON con ransack
+      get :index, params: { q: { rfc_emisor_start: "ABC" } }, format: :json
       expect(response).to have_http_status(:success)
       expect(response.content_type).to include('application/json')
 
@@ -102,8 +102,8 @@ RSpec.describe InvoicesController, type: :controller do
 
     it "prueba RFC receptor en formato JSON" do
 
-      # Buscar RFC receptor en formato JSON
-      get :index, params: { rfc_receptor: "XYZ" }, format: :json
+      # Buscar RFC receptor en formato JSON con ransack
+      get :index, params: { q: { rfc_receptor_start: "XYZ" } }, format: :json
       expect(response).to have_http_status(:success)
       expect(response.content_type).to include('application/json')
 
@@ -124,8 +124,8 @@ RSpec.describe InvoicesController, type: :controller do
         total: 12000 # como lo que voy a ganar
       )
 
-      # Buscar por fecha en formato JSON
-      get :index, params: { fecha: "2025-09-05" }, format: :json
+      # Buscar por fecha en formato JSON con ransack
+      get :index, params: { q: { fecha_eq: "2025-09-05" } }, format: :json
       expect(response).to have_http_status(:success)
       expect(response.content_type).to include('application/json')
 
@@ -137,8 +137,8 @@ RSpec.describe InvoicesController, type: :controller do
 
     it "prueba folio en formato JSON" do
 
-      # Busca folio específico en formato JSON
-      get :index, params: { folio: "A001" }, format: :json
+      # Busca folio específico en formato JSON con ransack
+      get :index, params: { q: { folio_eq: "A001" } }, format: :json
       expect(response).to have_http_status(:success)
       expect(response.content_type).to include('application/json')
 
